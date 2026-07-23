@@ -1,164 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scott Bing - CNM Instructor</title>
-    <style>
-        :root {
-            --primary-color: #003b6d; /* Deep blue theme */
-            --accent-color: #0077c8;
-            --bg-color: #f4f7f9;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professor — Computer Science | Central New Mexico Community College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e1a;
+    --bg-alt: #0d1326;
+    --surface: #131a2e;
+    --surface-2: #1a2340;
+    --line: #263156;
+    --text: #e8ecf5;
+    --muted: #8892b0;
+    --cyan: #4fd1ff;
+    --magenta: #ff4fd8;
+    --amber: #ffb84f;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-        }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
 
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 3rem 1rem;
-            text-align: center;
-        }
+  a{ color:inherit; }
 
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
-        }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding: 6vh 6vw;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% -10%, rgba(79,209,255,0.12), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 100% 10%, rgba(255,79,216,0.10), transparent 60%),
+      var(--bg);
+  }
 
-        header p {
-            margin-top: 0.5rem;
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
+  #network-canvas{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    z-index:0;
+    opacity:0.55;
+  }
 
-        .container {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
+  .hero-content{ position:relative; z-index:2; max-width:920px; }
 
-        .about-section {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
-        }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+    margin-bottom:1.4rem;
+  }
+  .eyebrow .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.35; transform:scale(0.7); }
+  }
 
-        .activities-section h2 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 0.5rem;
-        }
+  h1{
+    font-family: var(--display);
+    font-weight:700;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  h1 .grad{
+    background: linear-gradient(100deg, var(--cyan), var(--magenta) 70%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
+  .hero-sub{
+    margin-top:1.6rem;
+    font-size:1.15rem;
+    color:var(--muted);
+    max-width:640px;
+  }
 
-        .activity-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            text-decoration: none;
-            color: var(--text-color);
-            border-left: 4px solid var(--accent-color);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+  .hero-terminal{
+    margin-top:2.6rem;
+    font-family: var(--mono);
+    font-size:0.92rem;
+    color:var(--muted);
+    background: rgba(19,26,46,0.7);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:1.1rem 1.3rem;
+    max-width:560px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-terminal .prompt{ color:var(--amber); }
+  .hero-terminal .val{ color:var(--cyan); }
+  .hero-terminal .cursor{
+    display:inline-block; width:8px; height:1.1em; background:var(--cyan);
+    vertical-align:text-bottom; margin-left:2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
 
-        .activity-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-        }
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:6vw;
+    font-family:var(--mono); font-size:0.75rem; color:var(--muted);
+    letter-spacing:0.12em; text-transform:uppercase;
+    z-index:2;
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:28px; background:linear-gradient(var(--cyan), transparent);
+  }
 
-        .activity-card h3 {
-            margin: 0 0 0.5rem 0;
-            color: var(--primary-color);
-        }
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 7rem 6vw; position:relative; }
+  .section-head{ max-width:680px; margin-bottom:3.4rem; }
+  .kicker{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--magenta); margin-bottom:0.9rem;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(1.7rem, 3.4vw, 2.5rem);
+  }
+  .section-head p{ color:var(--muted); margin-top:0.9rem; font-size:1.02rem; }
 
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #666;
-            font-size: 0.9rem;
-        }
-    </style>
+  /* ---------- ABOUT ---------- */
+  .about{ background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 1fr; gap:4rem; align-items:start;
+  }
+  .about-grid p{ color:var(--text); font-size:1.05rem; margin-bottom:1.1rem; }
+  .about-grid p:last-child{ margin-bottom:0; }
+  .about-grid .muted-line{ color:var(--muted); }
+
+  .stat-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:1.6rem 1.7rem; margin-bottom:1rem;
+  }
+  .stat-card .num{
+    font-family:var(--display); font-size:2.1rem; font-weight:700;
+    background:linear-gradient(100deg, var(--cyan), var(--amber));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stat-card .label{ font-family:var(--mono); font-size:0.82rem; color:var(--muted); margin-top:0.3rem; }
+
+  /* ---------- TEACHING FOCUS (node graph) ---------- */
+  .focus-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.4rem;
+  }
+  .focus-card{
+    position:relative;
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.8rem 1.6rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .focus-card:hover{
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 32px -12px rgba(79,209,255,0.35);
+  }
+  .focus-card .node{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:0.85rem; font-weight:600;
+    border:1px solid var(--line); margin-bottom:1.1rem;
+    color: var(--bg); background: var(--cyan);
+  }
+  .focus-card:nth-child(2) .node{ background:var(--magenta); }
+  .focus-card:nth-child(3) .node{ background:var(--amber); }
+  .focus-card:nth-child(4) .node{ background:var(--cyan); }
+  .focus-card:nth-child(5) .node{ background:var(--magenta); }
+  .focus-card:nth-child(6) .node{ background:var(--amber); }
+
+  .focus-card h3{ font-family:var(--display); font-size:1.15rem; margin-bottom:0.55rem; }
+  .focus-card p{ color:var(--muted); font-size:0.92rem; }
+
+  /* ---------- COMPETENCY DIRECTORY ---------- */
+  .directory{ background: var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .dir-table{
+    width:100%; border-collapse:collapse;
+    font-family:var(--mono); font-size:0.88rem;
+  }
+  .dir-table thead th{
+    text-align:left; color:var(--muted); font-weight:500;
+    text-transform:uppercase; letter-spacing:0.08em; font-size:0.72rem;
+    padding:0.8rem 1rem; border-bottom:1px solid var(--line);
+  }
+  .dir-table tbody td{
+    padding:0.95rem 1rem; border-bottom:1px solid var(--line);
+    color:var(--text);
+  }
+  .dir-table tbody tr{ transition: background 0.2s ease; }
+  .dir-table tbody tr:hover{ background: rgba(79,209,255,0.06); }
+  .dir-id{ color:var(--amber); }
+  .dir-email{ color:var(--cyan); }
+  .dir-email a{ text-decoration:none; }
+  .dir-email a:hover{ text-decoration:underline; }
+  .dir-note{ margin-top:1.2rem; font-size:0.85rem; color:var(--muted); }
+
+  /* ---------- COURSES STRIP ---------- */
+  .courses-strip{
+    display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:2.6rem;
+  }
+  .pill{
+    font-family:var(--mono); font-size:0.82rem; padding:0.5rem 1rem;
+    border-radius:999px; border:1px solid var(--line); color:var(--muted);
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    padding:4.5rem 6vw 3rem;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:2rem;
+    border-top:1px solid var(--line);
+  }
+  footer .brand{ font-family:var(--display); font-weight:600; font-size:1.2rem; }
+  footer .muted{ color:var(--muted); font-size:0.88rem; margin-top:0.5rem; }
+  footer .links{ display:flex; flex-direction:column; gap:0.5rem; font-family:var(--mono); font-size:0.88rem; }
+  footer .links a{ color:var(--cyan); text-decoration:none; }
+  footer .links a:hover{ text-decoration:underline; }
+
+  @media (max-width: 780px){
+    .about-grid{ grid-template-columns:1fr; }
+    section{ padding:4.5rem 6vw; }
+    .dir-table{ font-size:0.78rem; }
+    .dir-table thead th:nth-child(1), .dir-table tbody td:nth-child(1){ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>Scott Bing</h1>
-        <p>Instructor | Central New Mexico Community College</p>
-    </header>
-
-    <div class="container">
-        <section class="about-section">
-            <h2>About Me</h2>
-            <p>Welcome to my landing page! I am an instructor at Central New Mexico Community College (CNM). Below, you will find quick links to my web development activity submissions and course work.</p>
-        </section>
-
-        <section class="activities-section">
-            <h2>Course Activities</h2>
-            <div class="grid">
-                <a href="activity01@cnm.edu" class="activity-card">
-                    <h3>Activity 01</h3>
-                    <p>View Activity 01 file</p>
-                </a>
-                <a href="activity02@cnm.edu" class="activity-card">
-                    <h3>Activity 02</h3>
-                    <p>View Activity 02 file</p>
-                </a>
-                <a href="activity03@cnm.edu" class="activity-card">
-                    <h3>Activity 03</h3>
-                    <p>View Activity 03 file</p>
-                </a>
-                <a href="activity04@cnm.edu" class="activity-card">
-                    <h3>Activity 04</h3>
-                    <p>View Activity 04 file</p>
-                </a>
-                <a href="activity05@cnm.edu" class="activity-card">
-                    <h3>Activity 05</h3>
-                    <p>View Activity 05 file</p>
-                </a>
-                <a href="activity06@cnm.edu" class="activity-card">
-                    <h3>Activity 06</h3>
-                    <p>View Activity 06 file</p>
-                </a>
-                <a href="activity07@cnm.edu" class="activity-card">
-                    <h3>Activity 07</h3>
-                    <p>View Activity 07 file</p>
-                </a>
-                <a href="activity08@cnm.edu" class="activity-card">
-                    <h3>Activity 08</h3>
-                    <p>View Activity 08 file</p>
-                </a>
-                <a href="activity09@cnm.edu" class="activity-card">
-                    <h3>Activity 09</h3>
-                    <p>View Activity 09 file</p>
-                </a>
-                <a href="activity10@cnm.edu" class="activity-card">
-                    <h3>Activity 10</h3>
-                    <p>View Activity 10 file</p>
-                </a>
-            </div>
-        </section>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="network-canvas"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span> Central New Mexico Community College · School of Computer Science</div>
+    <h1>Teaching machines<br>to <span class="grad">think, learn & entangle.</span></h1>
+    <p class="hero-sub">
+      I'm a Computer Science instructor at CNM, working at the intersection of classical code and
+      next-generation computation — from neural networks to qubits.
+    </p>
+    <div class="hero-terminal">
+      <span class="prompt">&gt;</span> whoami<br>
+      <span class="val">professor</span>, Dept. of Computer Science, CNM<br><br>
+      <span class="prompt">&gt;</span> cat courses.txt<br>
+      Artificial Intelligence · Deep Learning · Natural Language Processing<br>
+      Agentic AI · Quantum Computing · Python<span class="cursor"></span>
     </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
 
-    <footer>
-        <p>&copy; Scott Bing • Central New Mexico Community College</p>
-    </footer>
+<!-- ================= ABOUT ================= -->
+<section class="about">
+  <div class="about-grid">
+    <div>
+      <div class="kicker">// About</div>
+      <h2 style="font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:1.3rem;">
+        From first-semester loops to large-scale language models
+      </h2>
+      <p>
+        I teach Computer Science at Central New Mexico Community College, where I help students
+        build a real foundation in Python before pushing into the harder, stranger corners of the
+        field — deep neural networks, natural language processing, agentic AI systems, and quantum
+        computing.
+      </p>
+      <p class="muted-line">
+        My classroom sits where two frontiers meet: the statistical world of machine learning and the
+        probabilistic world of quantum information. Both ask the same question in different languages —
+        how do we compute with uncertainty? — and both reward students who are patient with the math
+        and curious about the "why."
+      </p>
+    </div>
+    <div>
+      <div class="stat-card">
+        <div class="num">06</div>
+        <div class="label">Core subjects taught — AI, Deep Learning, NLP, Agentic AI, Quantum Computing, Python</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">15</div>
+        <div class="label">Course competencies tracked per program pathway</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">01</div>
+        <div class="label">Community college, CNM — Albuquerque, New Mexico</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING FOCUS ================= -->
+<section id="teaching">
+  <div class="section-head">
+    <div class="kicker">// Teaching Focus</div>
+    <h2>Six nodes, one curriculum</h2>
+    <p>Each course is a node in the same network — concepts from one strengthen the others.</p>
+  </div>
+  <div class="focus-grid">
+    <div class="focus-card">
+      <div class="node">AI</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Search, reasoning, and the foundations that everything else in the curriculum builds on.</p>
+    </div>
+    <div class="focus-card">
+      <div class="node">DL</div>
+      <h3>Deep Learning</h3>
+      <p>Neural network architecture, backpropagation, and training models that generalize.</p>
+    </div>
+    <div class="focus-card">
+      <div class="node">NLP</div>
+      <h3>Natural Language Processing</h3>
+      <p>From tokenization to transformers — how machines read, represent, and generate language.</p>
+    </div>
+    <div class="focus-card">
+      <div class="node">AG</div>
+      <h3>Agentic AI</h3>
+      <p>Designing systems that plan, use tools, and act autonomously toward a goal.</p>
+    </div>
+    <div class="focus-card">
+      <div class="node">Q</div>
+      <h3>Quantum Computing</h3>
+      <p>Qubits, superposition, and entanglement — computing beyond classical bits.</p>
+    </div>
+    <div class="focus-card">
+      <div class="node">PY</div>
+      <h3>Python</h3>
+      <p>The working language for every course above — clean, practical, and industry-ready.</p>
+    </div>
+  </div>
+
+  <div class="courses-strip">
+    <span class="pill">CS · Artificial Intelligence</span>
+    <span class="pill">CS · Deep Learning</span>
+    <span class="pill">CS · Natural Language Processing</span>
+    <span class="pill">CS · Agentic AI</span>
+    <span class="pill">CS · Quantum Computing</span>
+    <span class="pill">CS · Python Programming</span>
+  </div>
+</section>
+
+<!-- ================= COMPETENCY DIRECTORY ================= -->
+<section class="directory" id="competencies">
+  <div class="section-head">
+    <div class="kicker">// Course Competency Directory</div>
+    <h2>15 competency contacts</h2>
+    <p>Each competency in the program pathway has a dedicated contact address for questions, assessment, and outcomes tracking.</p>
+  </div>
+
+  <table class="dir-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Competency</th>
+        <th>Contact</th>
+      </tr>
+    </thead>
+    <tbody id="dir-body">
+      <!-- rows injected by script -->
+    </tbody>
+  </table>
+  <p class="dir-note">Addresses follow the pattern <code>competencyNN@cnm.edu</code>, NN = 01–15. Replace with live departmental addresses before publishing.</p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div>
+    <div class="brand">Professor · CS Department</div>
+    <div class="muted">Central New Mexico Community College<br>Albuquerque, New Mexico</div>
+  </div>
+  <div class="links">
+    <a href="mailto:professor@cnm.edu">professor@cnm.edu</a>
+    <a href="https://www.cnm.edu" target="_blank" rel="noopener">cnm.edu</a>
+    <a href="#teaching">Teaching Focus</a>
+    <a href="#competencies">Competency Directory</a>
+  </div>
+</footer>
+
+<script>
+  // ---- Competency directory data ----
+  const competencies = [
+    "Python Programming Fundamentals",
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "Machine Learning Foundations",
+    "Deep Learning & Neural Networks",
+    "Convolutional Neural Networks",
+    "Recurrent Networks & Sequence Models",
+    "Natural Language Processing",
+    "Transformer Architectures",
+    "Large Language Models",
+    "Agentic AI Systems",
+    "AI Ethics & Responsible AI",
+    "Quantum Computing Fundamentals",
+    "Quantum Algorithms",
+    "Applied AI Capstone Project"
+  ];
+
+  const tbody = document.getElementById('dir-body');
+  competencies.forEach((title, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const email = `competency${n}@cnm.edu`;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="dir-id">${n}</td>
+      <td>${title}</td>
+      <td class="dir-email"><a href="mailto:${email}">${email}</a></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // ---- Hero network canvas: neurons + qubit superposition blend ----
+  const canvas = document.getElementById('network-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, nodes = [];
+  const NODE_COUNT = 46;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+
+  function initNodes(){
+    nodes = [];
+    for(let i=0;i<NODE_COUNT;i++){
+      nodes.push({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-0.5)*0.25,
+        vy: (Math.random()-0.5)*0.25,
+        phase: Math.random()*Math.PI*2,
+        r: 1.4 + Math.random()*1.8
+      });
+    }
+  }
+
+  function colorFor(phase){
+    // oscillate between cyan and magenta to suggest qubit state mixing
+    const t = (Math.sin(phase) + 1) / 2;
+    const c1 = [79,209,255];
+    const c2 = [255,79,216];
+    const r = Math.round(c1[0] + (c2[0]-c1[0])*t);
+    const g = Math.round(c1[1] + (c2[1]-c1[1])*t);
+    const b = Math.round(c1[2] + (c2[2]-c1[2])*t);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function step(){
+    ctx.clearRect(0,0,w,h);
+    for(const n of nodes){
+      n.x += n.vx; n.y += n.vy;
+      n.phase += 0.006;
+      if(n.x < 0 || n.x > w) n.vx *= -1;
+      if(n.y < 0 || n.y > h) n.vy *= -1;
+    }
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x-b.x, dy = a.y-b.y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < 140){
+          ctx.strokeStyle = `rgba(140,160,220,${(1 - dist/140)*0.18})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    for(const n of nodes){
+      ctx.beginPath();
+      ctx.fillStyle = colorFor(n.phase);
+      ctx.globalAlpha = 0.85;
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    if(!reduceMotion) requestAnimationFrame(step);
+  }
+
+  resize();
+  initNodes();
+  if(reduceMotion){
+    step(); // draw once, static
+  } else {
+    step();
+  }
+</script>
 
 </body>
 </html>
