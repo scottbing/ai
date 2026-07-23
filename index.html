@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scott Bing - CNM Instructor</title>
+    <style>
+        :root {
+            --primary-color: #003b6d; /* Deep blue theme */
+            --accent-color: #0077c8;
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .about-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .activities-section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .activity-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-decoration: none;
+            color: var(--text-color);
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .activity-card h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Scott Bing</h1>
+        <p>Instructor | Central New Mexico Community College</p>
+    </header>
+
+    <div class="container">
+        <section class="about-section">
+            <h2>About Me</h2>
+            <p>Welcome to my landing page! I am an instructor at Central New Mexico Community College (CNM). Below, you will find quick links to my web development activity submissions and course work.</p>
+        </section>
+
+        <section class="activities-section">
+            <h2>Course Activities</h2>
+            <div class="grid">
+                <a href="activity01@cnm.edu" class="activity-card">
+                    <h3>Activity 01</h3>
+                    <p>View Activity 01 file</p>
+                </a>
+                <a href="activity02@cnm.edu" class="activity-card">
+                    <h3>Activity 02</h3>
+                    <p>View Activity 02 file</p>
+                </a>
+                <a href="activity03@cnm.edu" class="activity-card">
+                    <h3>Activity 03</h3>
+                    <p>View Activity 03 file</p>
+                </a>
+                <a href="activity04@cnm.edu" class="activity-card">
+                    <h3>Activity 04</h3>
+                    <p>View Activity 04 file</p>
+                </a>
+                <a href="activity05@cnm.edu" class="activity-card">
+                    <h3>Activity 05</h3>
+                    <p>View Activity 05 file</p>
+                </a>
+                <a href="activity06@cnm.edu" class="activity-card">
+                    <h3>Activity 06</h3>
+                    <p>View Activity 06 file</p>
+                </a>
+                <a href="activity07@cnm.edu" class="activity-card">
+                    <h3>Activity 07</h3>
+                    <p>View Activity 07 file</p>
+                </a>
+                <a href="activity08@cnm.edu" class="activity-card">
+                    <h3>Activity 08</h3>
+                    <p>View Activity 08 file</p>
+                </a>
+                <a href="activity09@cnm.edu" class="activity-card">
+                    <h3>Activity 09</h3>
+                    <p>View Activity 09 file</p>
+                </a>
+                <a href="activity10@cnm.edu" class="activity-card">
+                    <h3>Activity 10</h3>
+                    <p>View Activity 10 file</p>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; Scott Bing • Central New Mexico Community College</p>
+    </footer>
+
+</body>
+</html>
