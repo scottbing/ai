@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding SQLite3 to a Python Script — Interactive Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --user-primary: #0d4a6b;
+    --user-accent: #f26419;
+    --user-background: #f0f7fb;
+    --text-dark: #16232b;
+    --white: #ffffff;
+    --card-border: #b9d3e0;
+    --success-bg: #e5f6ea;
+    --success-text: #16642c;
+    --error-bg: #fdeceb;
+    --error-text: #a3271b;
+    --focus-ring: 3px solid var(--user-accent);
+    --font-standard: "Segoe UI", Verdana, Arial, sans-serif;
+    --font-dyslexic: "Atkinson Hyperlegible", "Comic Sans MS", var(--font-standard);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--user-background);
+    color: var(--text-dark);
+    font-family: var(--font-standard);
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+
+  body.dyslexic-font {
+    font-family: var(--font-dyslexic);
+    letter-spacing: 0.02em;
+  }
+
+  a { color: var(--user-primary); }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--user-primary);
+    color: var(--white);
+    padding: 10px 16px;
+    z-index: 100;
+  }
+  .skip-link:focus {
+    left: 8px;
+    top: 8px;
+  }
+
+  header {
+    background: var(--user-primary);
+    color: var(--white);
+    padding: 1.5rem 1rem;
+  }
+  header .inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  header h1 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.5rem;
+  }
+  header p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .toggle-btn {
+    background: var(--white);
+    color: var(--user-primary);
+    border: 2px solid var(--white);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
